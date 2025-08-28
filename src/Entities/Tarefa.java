@@ -2,40 +2,24 @@ package Entities;
 
 public class Tarefa {
 
-    private String id;
+    private Integer id;
     private String nome;
     private String status;
-    private String descricao;
+    private String categoria;
 
-    public Tarefa(String id, String nome, String status, String descricao) {
+    public Tarefa(Integer id, String nome, String status, String categoria) {
         this.id = id;
         this.nome = nome;
         this.status = status;
-        this.descricao = descricao;
+        this.categoria = categoria;
     }
 
-    public String getDescricao() {
-        return descricao;
+    public String getCategoria() {
+        return categoria;
     }
 
-    public void setDescricao(String descricao) {
-        this.descricao = descricao;
-    }
-
-    public String getId() {
-        return id;
-    }
-
-    public void setId(String id) {
-        this.id = id;
-    }
-
-    public String getNome() {
-        return nome;
-    }
-
-    public void setNome(String nome) {
-        this.nome = nome;
+    public void setDescricao(String categoria) {
+        this.categoria = categoria;
     }
 
     public String getStatus() {
@@ -46,14 +30,27 @@ public class Tarefa {
         this.status = status;
     }
 
+    public String getNome() {
+        return nome;
+    }
+
+    public void setNome(String nome) {
+        this.nome = nome;
+    }
+
+    public Integer getId() {
+        return id;
+    }
+
+    public void setId(Integer id) {
+        this.id = id;
+    }
+
     @Override
     public String toString() {
-        final StringBuilder sb = new StringBuilder("Tarefa{");
-        sb.append("descricao='").append(descricao).append('\'');
-        sb.append(", id='").append(id).append('\'');
-        sb.append(", nome='").append(nome).append('\'');
-        sb.append(", status='").append(status).append('\'');
-        sb.append('}');
-        return sb.toString();
+        return "Tarefa Id = " + id +
+                " | Nome = " + nome +
+                " | Status = " + status +
+                " | Categoria = " + categoria;
     }
 }

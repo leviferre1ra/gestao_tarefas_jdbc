@@ -9,13 +9,14 @@ public class DB {
     public static Connection conectar() throws SQLException {
         try{
             var jdbcUrl = "jdbc:postgresql://localhost:5432/db_tarefa";
-            var user = "Levi Ferreira";
-            var password = "kratoslevi1";
+            var user = "postgres";
+            var password = "";
 
             return DriverManager.getConnection(jdbcUrl,user,password);
 
-        } catch (Exception e){
-            throw new SQLException();
+        } catch (SQLException e){
+            System.err.println(e.getMessage());
+            return null;
         }
     }
 }
